@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>我的博客页面</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #e5e7eb;
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
+  }
+
+  h1 {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  /* 纵向排列 + 居中 */
+  .blog-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;          /* 让卡片水平居中 */
+    gap: 28px;
+    padding: 20px 16px 40px;
+    overflow-y: auto;
+  }
+
+  /* 单个博客卡片：宽度缩小到类似你红框的大小 */
+  .blog-card {
+    width: 30vw;                 /* 相对屏幕宽度 */
+    max-width: 780px;             /* 最大宽度限制 */
+    min-width: 320px;
+    background: #fff;
+    border-radius: 26px;
+    padding: 18px 18px 14px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    position: relative;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+  }
+
+  .username {
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .card-image {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    margin-bottom: 16px;
+  }
+
+  .card-image img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .heart-btn {
+    position: relative;
+  }
+
+  .heart-icon {
+    font-size: 28px;
+    color: #d1d5db;
+    display: inline-block;           /* 为缩放动画准备 */
+    transition: color 0.25s ease;
+    transform-origin: center center; /* 缩放中心 */
+  }
+
+  .heart-btn.liked .heart-icon {
+    color: #ff4b5c;
+  }
+
+  /* 爱心膨大动画 */
+  @keyframes pulse {
+    0% { transform: scale(1);   }
+    40%{ transform: scale(1.5); }
+    100%{ transform: scale(1);  }
+  }
+
+  .heart-icon.pulse {
+    animation: pulse 0.28s ease-out;
+  }
+
+  /* 小熊 GIF */
+  .bear-gif {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    width: 70px;
+    transition: 0.3s;
+    pointer-events: none;
+  }
+
+  .bear-gif.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+  }
+</style>
+</head>
+
+<body>
+<h1>我的博客（纵向滚动）</h1>
+
+<!-- 点赞音效：请放在和 HTML 同一目录下 -->
+<audio id="like-sound" src="like-sound.mp3" preload="auto"></audio>
+
+<div class="blog-wrapper">
+
+  <!-- 1：膨大 + 变红 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户一</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="pulse">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+  <!-- 2：小熊 -> 消失 -> 红心 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户二</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="bear">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+  <!-- 3：小熊 + 音效 -> 消失 -> 红心 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户三</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="bear-sound">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+  <!-- 4：同 1 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户四</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="pulse">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+  <!-- 5：同 2 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户五</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="bear">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+  <!-- 6：同 3 -->
+  <div class="blog-card">
+    <div class="card-header">
+      <img src="avatar.jpg" class="avatar" alt="avatar">
+      <span class="username">用户六</span>
+    </div>
+    <div class="card-image">
+      <img src="post.jpg" alt="post">
+    </div>
+    <div class="card-footer">
+      <button class="icon-btn">↩</button>
+      <button class="icon-btn">💬</button>
+      <button class="icon-btn heart-btn" data-effect="bear-sound">
+        <span class="heart-icon">❤</span>
+        <img src="bear.gif" class="bear-gif" alt="bear">
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const heartButtons = document.querySelectorAll('.heart-btn');
+  const likeSound = document.getElementById('like-sound');
+
+  heartButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const effect = btn.dataset.effect;
+      const heart = btn.querySelector('.heart-icon');
+      const bear  = btn.querySelector('.bear-gif');
+
+      if (effect === 'pulse') {
+        // 变红
+        btn.classList.add('liked');
+        // 重新触发膨大动画
+        heart.classList.remove('pulse');
+        void heart.offsetWidth;      // 强制重绘
+        heart.classList.add('pulse');
+      }
+
+      if (effect === 'bear') {
+        bear.classList.add('show');
+        setTimeout(() => {
+          bear.classList.remove('show');
+          btn.classList.add('liked');
+        }, 800);
+      }
+
+      if (effect === 'bear-sound') {
+        if (likeSound) {
+          likeSound.currentTime = 0;
+          likeSound.play().catch(() => {});
+        }
+        bear.classList.add('show');
+        setTimeout(() => {
+          bear.classList.remove('show');
+          btn.classList.add('liked');
+        }, 800);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
